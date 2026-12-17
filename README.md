@@ -1,33 +1,49 @@
 # API da Champions League
 
+![Node.js](https://img.shields.io/badge/Node.js-24-339933?logo=nodedotjs&logoColor=white) ![Express](https://img.shields.io/badge/Express-5-000000?logo=express) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white) ![Railway](https://img.shields.io/badge/Deploy-Railway-0B0D0E?logo=railway)
+
 Desenvolvi esta API REST acompanhando as aulas do professor **Felipe Aguiar** no desafio [Recriando a API da Champions League com Node.js e Express](https://web.dio.me/lab/recriando-a-api-da-champions-league-com-nodejs-e-express/learning/811a74d9-93de-49b1-b04c-50001d0e93d6), da [Formação Node.js Fundamentals da DIO](https://web.dio.me/track/formacao-nodejs-fundamentals).
 
 O objetivo foi praticar a organização de uma aplicação **Node.js, Express e TypeScript** em camadas. A API permite cadastrar, consultar e excluir jogadores e clubes, além de atualizar suas estatísticas.
-
-## O que acrescentei ao desafio
-
-- Ampliei o recurso de clubes com busca por ID, cadastro, atualização das estatísticas e remoção.
-- Implementei a persistência em [players.json](src/data/players.json) e [clubs.json](src/data/clubs.json). As alterações ficam salvas após reiniciar o servidor.
-- Incluí exemplos das dez rotas e testes automatizados dos services.
 
 ## Hospedagem da API
 
 | Informação | Detalhes |
 | --- | --- |
-| Plataforma | _Nome do serviço de hospedagem_ |
-| URL pública | _Cole aqui o endereço do servidor, sem o sufixo `/api`_ |
+| Plataforma | Railway |
+| URL pública | [https://champions-league-api-production.up.railway.app](https://champions-league-api-production.up.railway.app) |
 
-Para consultar os dados no navegador, acrescente `/api/players` ou `/api/clubs` à URL pública.
+Consulte as listas de [jogadores](https://champions-league-api-production.up.railway.app/api/players) e [clubes](https://champions-league-api-production.up.railway.app/api/clubs) diretamente no navegador.
+
+> A API é um projeto educacional. Sem volume persistente, alterações nos arquivos JSON em produção podem ser perdidas após novos deploys. Utilize preferencialmente o ambiente local para testar operações de escrita.
+
+## O que acrescentei ao desafio
+
+- Ampliei o recurso de clubes com busca por ID, cadastro, atualização das estatísticas e remoção.
+- Implementei a persistência em [players.json](src/data/players.json) e [clubs.json](src/data/clubs.json). As alterações ficam salvas após reiniciar o servidor local, desde que os arquivos sejam preservados.
+- Incluí exemplos das dez rotas e testes automatizados dos services.
+- Configurei o build de produção e publiquei a API no Railway.
 
 ## Como executar
 
-Use Node.js com npm. Os testes foram executados com Node.js 24. Na raiz do projeto, instale as dependências com `npm install` e crie um arquivo `.env` com a porta desejada.
+Use **Node.js 24.x** e npm. Na raiz do projeto, instale as dependências com `npm install` e crie um arquivo `.env` com a porta desejada.
 
 ```dotenv
 PORT=3333
 ```
 
 Execute `npm run start:dev` para iniciar a API ou `npm run start:watch` para reiniciar automaticamente ao editar o código. Acesse [http://localhost:3333/api/players](http://localhost:3333/api/players) para conferir a listagem.
+
+### Build e execução em produção
+
+O `tsup` gera `dist/server.js`. Para compilar e executar a API, use os comandos abaixo ou rode `npm run start:dist`.
+
+```bash
+npm run build
+npm start
+```
+
+O servidor utiliza a variável de ambiente `PORT`, fornecida pela hospedagem, com a porta 3333 como alternativa local.
 
 ## Como a aplicação funciona
 
@@ -42,6 +58,27 @@ O [server.ts](src/server.ts) lê a porta e inicia o servidor. O [app.ts](src/app
 | [Models](src/models) | Descrevem os tipos de jogadores, clubes, estatísticas e respostas HTTP em TypeScript. |
 
 [Ver diagrama da arquitetura](arch/arch.png)
+
+## Endpoints
+
+| Método | Rota | Descrição | Status de sucesso |
+| --- | --- | --- | --- |
+| `GET` | `/api/players` | Listar jogadores | 200 |
+| `GET` | `/api/players/:id` | Buscar jogador por ID | 200 |
+| `POST` | `/api/players` | Cadastrar jogador | 201 |
+| `PATCH` | `/api/players/:id` | Atualizar estatísticas | 200 |
+| `DELETE` | `/api/players/:id` | Remover jogador | 200 |
+| `GET` | `/api/clubs` | Listar clubes | 200 |
+| `GET` | `/api/clubs/:id` | Buscar clube por ID | 200 |
+| `POST` | `/api/clubs` | Cadastrar clube | 201 |
+| `PATCH` | `/api/clubs/:id` | Atualizar estatísticas | 200 |
+| `DELETE` | `/api/clubs/:id` | Remover clube | 200 |
+
+Para consultar um jogador pelo terminal, execute o comando abaixo.
+
+```bash
+curl https://champions-league-api-production.up.railway.app/api/players/1
+```
 
 ## Exemplos de uso
 
@@ -355,9 +392,13 @@ Os [testes dos services](tests/services.test.mjs) usam `node:test` e `tsx`. Eles
 
 - Validar os campos obrigatórios e impedir IDs duplicados. Hoje o cliente informa o ID e a verificação de duplicidade considera apenas o nome.
 - Permitir filtros por clube, posição e nacionalidade na listagem de jogadores.
+- Permitir alterações parciais das estatísticas via `PATCH` e testar os novos cenários.
+- Proteger as operações de escrita e garantir a persistência dos dados entre deploys.
 
 ## Créditos
 
-- **Felipe Aguiar** — professor que conduziu as aulas e apresentou a arquitetura e a implementação de referência da API.
+- **[Israel Monteiro](https://github.com/israel-monteiro)** — desenvolvimento desta versão, adaptações e testes.
+
+- **[Felipe Aguiar](https://github.com/felipeAguiarCode)** — professor que conduziu as aulas e apresentou a arquitetura e a implementação de referência da API.
 - **[Digital Innovation One (DIO)](https://web.dio.me/track/formacao-nodejs-fundamentals)** — plataforma responsável pela formação e pelo desafio de projeto.
 - **[Código de referência das aulas](https://github.com/digitalinnovationone/formacao-nodejs/tree/main/projeto-champions)** — projeto original disponibilizado no repositório da DIO.
