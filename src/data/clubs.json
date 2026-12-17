@@ -1,0 +1,167 @@
+[
+    {
+        "id": 1,
+        "name": "Paris Saint-Germain",
+        "country": "France",
+        "city": "Paris",
+        "league": "Ligue 1",
+        "stadium": "Parc des Princes",
+        "founded": 1970,
+        "statistics": {
+            "Overall": 88,
+            "Attack": 93,
+            "Midfield": 85,
+            "Defense": 84
+        }
+    },
+    {
+        "id": 2,
+        "name": "Manchester United",
+        "country": "England",
+        "city": "Manchester",
+        "league": "Premier League",
+        "stadium": "Old Trafford",
+        "founded": 1878,
+        "statistics": {
+            "Overall": 85,
+            "Attack": 88,
+            "Midfield": 84,
+            "Defense": 83
+        }
+    },
+    {
+        "id": 3,
+        "name": "Bayern Munich",
+        "country": "Germany",
+        "city": "Munich",
+        "league": "Bundesliga",
+        "stadium": "Allianz Arena",
+        "founded": 1900,
+        "statistics": {
+            "Overall": 88,
+            "Attack": 92,
+            "Midfield": 87,
+            "Defense": 85
+        }
+    },
+    {
+        "id": 4,
+        "name": "Manchester City",
+        "country": "England",
+        "city": "Manchester",
+        "league": "Premier League",
+        "stadium": "Etihad Stadium",
+        "founded": 1880,
+        "statistics": {
+            "Overall": 89,
+            "Attack": 87,
+            "Midfield": 91,
+            "Defense": 88
+        }
+    },
+    {
+        "id": 5,
+        "name": "Borussia Dortmund",
+        "country": "Germany",
+        "city": "Dortmund",
+        "league": "Bundesliga",
+        "stadium": "Signal Iduna Park",
+        "founded": 1909,
+        "statistics": {
+            "Overall": 83,
+            "Attack": 89,
+            "Midfield": 81,
+            "Defense": 79
+        }
+    },
+    {
+        "id": 6,
+        "name": "Liverpool",
+        "country": "England",
+        "city": "Liverpool",
+        "league": "Premier League",
+        "stadium": "Anfield",
+        "founded": 1892,
+        "statistics": {
+            "Overall": 88,
+            "Attack": 90,
+            "Midfield": 85,
+            "Defense": 89
+        }
+    },
+    {
+        "id": 7,
+        "name": "Barcelona",
+        "country": "Spain",
+        "city": "Barcelona",
+        "league": "La Liga",
+        "stadium": "Camp Nou",
+        "founded": 1899,
+        "statistics": {
+            "Overall": 85,
+            "Attack": 86,
+            "Midfield": 88,
+            "Defense": 81
+        }
+    },
+    {
+        "id": 8,
+        "name": "AC Milan",
+        "country": "Italy",
+        "city": "Milan",
+        "league": "Serie A",
+        "stadium": "San Siro",
+        "founded": 1899,
+        "statistics": {
+            "Overall": 83,
+            "Attack": 85,
+            "Midfield": 83,
+            "Defense": 81
+        }
+    },
+    {
+        "id": 9,
+        "name": "Real Madrid",
+        "country": "Spain",
+        "city": "Madrid",
+        "league": "La Liga",
+        "stadium": "Santiago Bernabéu",
+        "founded": 1902,
+        "statistics": {
+            "Overall": 88,
+            "Attack": 89,
+            "Midfield": 90,
+            "Defense": 85
+        }
+    },
+    {
+        "id": 10,
+        "name": "Chelsea",
+        "country": "England",
+        "city": "London",
+        "league": "Premier League",
+        "stadium": "Stamford Bridge",
+        "founded": 1905,
+        "statistics": {
+            "Overall": 85,
+            "Attack": 84,
+            "Midfield": 86,
+            "Defense": 85
+        }
+    },
+    {
+        "id": 11,
+        "name": "Juventus",
+        "country": "Italy",
+        "city": "Turin",
+        "league": "Serie A",
+        "stadium": "Allianz Stadium",
+        "founded": 1897,
+        "statistics": {
+            "Overall": 70,
+            "Attack": 70,
+            "Midfield": 70,
+            "Defense": 70
+        }
+    }
+]
