@@ -1,19 +1,29 @@
 {
-    "name": "projeto-champions",
+    "name": "champions-league-api",
     "version": "1.0.0",
-    "description": "",
-    "main": "index.js",
+    "description": "REST API for managing football players and clubs.",
+    "main": "dist/server.js",
+    "type": "module",
     "scripts": {
         "test": "tsx --test tests/services.test.mjs",
-        "dist": "tsup src",
+        "build": "tsup src/server.ts --format esm --clean",
+        "start": "node dist/server.js",
         "start:dev": "tsx --env-file=.env src/server.ts",
-        "start:watch": "tsx watch --env-file=.env  src/server.ts",
-        "start:dist": "npm run dist && node dist/src/index.js"
+        "start:watch": "tsx watch --env-file=.env src/server.ts",
+        "start:dist": "npm run build && npm start"
     },
-    "keywords": [],
-    "author": "",
+    "keywords": [
+        "nodejs",
+        "express",
+        "typescript",
+        "rest-api",
+        "champions-league"
+    ],
+    "author": "Israel Monteiro",
     "license": "ISC",
-    "type": "module",
+    "engines": {
+        "node": "24.x"
+    },
     "devDependencies": {
         "@types/cors": "^2.8.19",
         "@types/express": "^5.0.6",
